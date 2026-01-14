@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI LEVEL 5 (GPT)</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      color: #fff;
+      font-family: Arial;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px;
+      width: 80%;
+      margin-top: 10px;
+    }
+    button {
+      width: 100px;
+      cursor: pointer;
+    }
+    #answer {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      color: #00ff9c;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🤖 AI LEVEL 5 (GPT)</h2>
+
+<input id="question" placeholder="Nhập câu hỏi..." />
+<br />
+<button onclick="send()">Gửi</button>
+
+<div id="answer"></div>
+
+<script>
+async function send() {
+  const q = document.getElementById("question").value;
+  document.getElementById("answer").innerText = "⏳ AI đang suy nghĩ...";
+
+  const res = await fetch("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: q })
+  });
+
+  const data = await res.json();
+  document.getElementById("answer").innerText = data.reply;
+}
+</script>
+
+</body>
+</html>

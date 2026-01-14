@@ -1,0 +1,11 @@
+{
+  "users": {}
+}
+{
+  "users": {
+    "guest": {
+      "token": 10,
+      "history": []
+    }
+  }
+}
